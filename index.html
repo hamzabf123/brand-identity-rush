@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RU$H Brand Guidelines - Documentation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: ["class"],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rubik', 'sans-serif'],
+                        fallback: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(240 5.9% 90%)",
+                        input: "hsl(240 5.9% 90%)",
+                        ring: "hsl(14 100% 50%)",
+                        background: "hsl(0 0% 100%)",
+                        foreground: "hsl(240 10% 3.9%)",
+                        rush: {
+                            DEFAULT: "#FF3D00",
+                            foreground: "#FFFFFF",
+                            hover: "#E63700"
+                        },
+                        primary: {
+                            DEFAULT: "hsl(240 5.9% 10%)",
+                            foreground: "hsl(0 0% 98%)",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(240 4.8% 95.9%)",
+                            foreground: "hsl(240 5.9% 10%)",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(0 84.2% 60.2%)",
+                            foreground: "hsl(0 0% 98%)",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(240 4.8% 95.9%)",
+                            foreground: "hsl(240 3.8% 46.1%)",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(240 4.8% 95.9%)",
+                            foreground: "hsl(240 5.9% 10%)",
+                        },
+                        card: {
+                            DEFAULT: "hsl(0 0% 100%)",
+                            foreground: "hsl(240 10% 3.9%)",
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-balance { text-wrap: balance; }
+        html { scroll-behavior: smooth; }
+        .shadcn-card { border: 1px solid hsl(240 5.9% 90%); border-radius: 0.5rem; background-color: hsl(0 0% 100%); color: hsl(240 10% 3.9%); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+        
+        /* Reproducing the RU$H Logo styling via CSS for the doc */
+        .rush-logo { font-family: 'Rubik', sans-serif; font-weight: 900; font-style: italic; letter-spacing: -0.05em; line-height: 1; }
+        .rush-logo-s { color: #FF3D00; }
+        
+        .grid-misuse { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid hsl(240 5.9% 90%); margin-bottom: 1rem; }
+        .grid-misuse:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    </style>
+</head>
+<body class="min-h-screen bg-background font-sans antialiased text-foreground">
+
+    <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur">
+        <div class="container mx-auto flex h-14 max-w-screen-2xl items-center px-4">
+            <div class="mr-4 flex">
+                <a class="mr-6 flex items-center space-x-2" href="#">
+                    <span class="rush-logo text-2xl">ru<span class="rush-logo-s">$</span>h</span>
+                </a>
+                <nav class="flex items-center space-x-6 text-sm font-medium hidden md:flex">
+                    <a class="transition-colors hover:text-foreground/80 text-foreground" href="#strategy">Cadrage</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#core-mark">Core Brand Mark</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#icon-usage">Icon Usage</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#logo-guidelines">Logo Guidelines</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#colors">Couleurs</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#typography">Typographie</a>
+                    <a class="transition-colors hover:text-foreground/80 text-foreground/60" href="#mockups">Applications</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto max-w-screen-2xl flex-1 items-start md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10 px-4">
+        
+        <aside class="fixed top-14 z-30 -ml-2 hidden h-[calc(100vh-3.5rem)] w-full shrink-0 md:sticky md:block overflow-y-auto border-r border-border pr-6 py-6 lg:py-8">
+            <div class="w-full">
+                <div class="pb-4">
+                    <h4 class="mb-1 rounded-md px-2 py-1 text-sm font-semibold">Technical Branding</h4>
+                    <div class="grid grid-flow-row auto-rows-max text-sm">
+                        <a href="#strategy" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Cadrage Stratégique</a>
+                        <a href="#core-mark" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Core Brand Mark</a>
+                        <a href="#icon-usage" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Icon Usage</a>
+                        <a href="#logo-guidelines" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Logo Guidelines</a>
+                        <a href="#colors" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Couleurs</a>
+                        <a href="#typography" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Typographie</a>
+                        <a href="#mockups" class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:underline text-muted-foreground">Applications (Mockups)</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_200px]">
+            <div class="mx-auto w-full min-w-0">
+                
+                <div class="mb-12 border-b border-border pb-8">
+                    <p class="text-rush font-semibold tracking-widest uppercase text-sm mb-2">Technical Branding</p>
+                    <h1 class="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl mb-4">
+                        Brand Identity Guidelines
+                    </h1>
+                    <p class="text-xl text-muted-foreground text-balance">
+                        Le guide officiel pour construire l'univers B2B de RU$H by BILL-App. Règles de composition, typographie et usage de marque.
+                    </p>
+                </div>
+
+                <section id="strategy" class="scroll-mt-20 mb-16">
+                    <h2 class="font-heading mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0 mb-6">Cadrage & Périmètre</h2>
+                    <div class="shadcn-card p-6 bg-secondary/20 border-l-4 border-l-rush">
+                        <h3 class="font-bold text-lg mb-2">Une identité dédiée à la communication B2B</h3>
+                        <p class="text-muted-foreground leading-relaxed mb-4">
+                            L'identité visuelle RU$H est utilisée <strong>exclusivement pour communiquer avec les porteurs de projets</strong> (fast-foods, snacks, restaurateurs). Elle vit sur notre site web, nos réseaux sociaux (TikTok, Instagram) et nos campagnes publicitaires.
+                        </p>
+                        <p class="text-muted-foreground leading-relaxed">
+                            <strong>Note Produit (SaaS) :</strong> La solution logicielle en elle-même (bornes, web app) est en marque blanche ou utilise l'identité de nos clients. Le logo RU$H n'a pas vocation à dominer l'interface utilisateur final, mais à recruter les restaurateurs.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="core-mark" class="scroll-mt-20 mb-16">
+                    <p class="text-muted-foreground uppercase tracking-widest text-xs font-semibold mb-1">Technical Branding</p>
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Core Brand Mark</h2>
+                    
+                    <p class="text-lg text-muted-foreground mb-10 max-w-3xl">
+                        Le logo RU$H a été conçu en accord avec nos valeurs fondamentales : vitesse et rentabilité. La police sans serif en italique (Rubik Black Italic) insuffle un mouvement dynamique, tandis que l'intégration du symbole "$" en Orange RU$H rend la promesse commerciale immédiatement identifiable.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div>
+                            <h3 class="text-sm text-muted-foreground uppercase font-semibold tracking-wider mb-4 border-b pb-2">Variations : Horizontal Main</h3>
+                            <div class="py-12 flex justify-center items-center mb-8">
+                                <div class="rush-logo text-8xl text-primary">ru<span class="rush-logo-s">$</span>h</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm text-muted-foreground uppercase font-semibold tracking-wider mb-4 border-b pb-2">Accepted Usage</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="border border-border rounded-md p-6 flex justify-center items-center bg-white">
+                                    <div class="rush-logo text-4xl text-primary">ru<span class="rush-logo-s">$</span>h</div>
+                                </div>
+                                <div class="border border-border rounded-md p-6 flex justify-center items-center bg-primary">
+                                    <div class="rush-logo text-4xl text-white">ru<span class="rush-logo-s">$</span>h</div>
+                                </div>
+                                <div class="border border-border rounded-md p-6 flex justify-center items-center bg-muted">
+                                    <div class="rush-logo text-4xl text-primary">ru<span class="rush-logo-s">$</span>h</div>
+                                </div>
+                                <div class="border border-border rounded-md p-6 flex justify-center items-center bg-rush">
+                                    <div class="rush-logo text-4xl text-white">ru<span class="text-primary">$</span>h</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="icon-usage" class="scroll-mt-20 mb-16">
+                    <p class="text-muted-foreground uppercase tracking-widest text-xs font-semibold mb-1">Technical Branding</p>
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Icon Usage</h2>
+                    
+                    <p class="text-lg text-muted-foreground mb-10 max-w-3xl">
+                        Le symbole "$" (Le RU$H Dollar) agit comme notre icône de marque secondaire. Il doit être utilisé dans les espaces restreints (favicons, photos de profil sur les réseaux sociaux) où le logotype complet serait illisible.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div>
+                            <h3 class="text-sm text-muted-foreground uppercase font-semibold tracking-wider mb-4 border-b pb-2">Core Variation</h3>
+                            <div class="py-12 flex justify-center items-center bg-muted rounded-md border border-border">
+                                <div class="rush-logo text-9xl text-rush">$</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm text-muted-foreground uppercase font-semibold tracking-wider mb-4 border-b pb-2">Background Examples</h3>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="aspect-square bg-rush rounded-full flex justify-center items-center text-white text-4xl rush-logo shadow-sm">$</div>
+                                <div class="aspect-square bg-primary rounded-full flex justify-center items-center text-white text-4xl rush-logo shadow-sm">$</div>
+                                <div class="aspect-square bg-white border-2 border-border rounded-full flex justify-center items-center text-rush text-4xl rush-logo shadow-sm">$</div>
+                            </div>
+                            <p class="text-sm text-muted-foreground mt-6">L'icône peut être placée dans un cercle plein pour les avatars digitaux. Conservez toujours un contraste maximal.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="logo-guidelines" class="scroll-mt-20 mb-16 pt-10 border-t border-border">
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Logo Guidelines</h2>
+                    
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="font-bold text-xl mb-3">Clear Space (Zone de protection)</h3>
+                            <p class="text-muted-foreground mb-6 text-sm leading-relaxed">
+                                Le logo RU$H doit toujours bénéficier d'une place de choix sur une page. Il ne doit pas apparaître plus d'une fois sur un même écran. Maintenez toujours la zone de protection requise autour du logo (équivalente à la hauteur de la lettre "r").
+                            </p>
+                            <div class="p-8 bg-secondary/30 border border-dashed border-border rounded-md relative flex justify-center items-center">
+                                <div class="absolute inset-4 border border-blue-200 bg-blue-50/50"></div>
+                                <div class="rush-logo text-6xl text-primary relative z-10">ru<span class="rush-logo-s">$</span>h</div>
+                                <div class="absolute top-4 left-4 text-blue-400 text-xs font-mono tracking-widest">CLEAR SPACE = "r" height</div>
+                            </div>
+                        </div>
+
+                        <div class="shadcn-card p-6 bg-secondary/10">
+                            <h3 class="font-bold text-xl mb-4">Logo Misuse (Erreurs Communes)</h3>
+                            <p class="text-sm text-muted-foreground mb-6">Pour s'assurer que le logo conserve un impact fort, ne le modifiez ou ne le déformez en aucune façon.</p>
+                            
+                            <div class="space-y-4">
+                                <div class="grid-misuse">
+                                    <div class="w-8 flex justify-center"><i data-lucide="circle-x" class="text-destructive"></i></div>
+                                    <div>
+                                        <div class="rush-logo text-2xl text-primary mb-1 scale-y-150 origin-left">ru<span class="rush-logo-s">$</span>h</div>
+                                        <p class="text-xs text-muted-foreground">Ne pas étirer, compresser ou pivoter le logo.</p>
+                                    </div>
+                                </div>
+                                <div class="grid-misuse">
+                                    <div class="w-8 flex justify-center"><i data-lucide="circle-x" class="text-destructive"></i></div>
+                                    <div>
+                                        <div class="rush-logo text-2xl text-primary mb-1">ru<span class="text-blue-500">$</span>h</div>
+                                        <p class="text-xs text-muted-foreground">Ne pas modifier les couleurs de la marque.</p>
+                                    </div>
+                                </div>
+                                <div class="grid-misuse">
+                                    <div class="w-8 flex justify-center"><i data-lucide="circle-x" class="text-destructive"></i></div>
+                                    <div>
+                                        <div class="font-sans font-black italic text-2xl text-primary mb-1 tracking-tighter">rush</div>
+                                        <p class="text-xs text-muted-foreground">Ne pas remplacer le symbole "$" par un "S" classique.</p>
+                                    </div>
+                                </div>
+                                <div class="grid-misuse">
+                                    <div class="w-8 flex justify-center"><i data-lucide="circle-x" class="text-destructive"></i></div>
+                                    <div>
+                                        <div class="rush-logo text-2xl text-primary mb-1 drop-shadow-md">ru<span class="rush-logo-s">$</span>h</div>
+                                        <p class="text-xs text-muted-foreground">Ne pas ajouter d'ombres portées ou d'effets (stroke/gradient).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="colors" class="scroll-mt-20 mb-16 pt-10 border-t border-border">
+                    <p class="text-muted-foreground uppercase tracking-widest text-xs font-semibold mb-1">Technical Branding</p>
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Couleurs</h2>
+                    <p class="text-lg text-muted-foreground mb-6 max-w-3xl">Notre palette est volontairement restreinte pour maximiser le contraste (high-contrast UI). Le RU$H Orange est utilisé avec parcimonie pour guider l'action.</p>
+                    
+                    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="rounded-lg border border-border overflow-hidden">
+                            <div class="h-32 bg-rush flex items-end p-4">
+                                <span class="text-white font-semibold">RU$H Orange</span>
+                            </div>
+                            <div class="p-4 bg-card text-sm space-y-1">
+                                <div class="flex justify-between"><span class="text-muted-foreground">HEX</span> <span class="font-mono font-medium">#FF3D00</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">RGB</span> <span class="font-mono font-medium">255, 61, 0</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="rounded-lg border border-border overflow-hidden">
+                            <div class="h-32 bg-primary flex items-end p-4">
+                                <span class="text-white font-semibold">Midnight Dark</span>
+                            </div>
+                            <div class="p-4 bg-card text-sm space-y-1">
+                                <div class="flex justify-between"><span class="text-muted-foreground">HEX</span> <span class="font-mono font-medium">#09090B</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">RGB</span> <span class="font-mono font-medium">9, 9, 11</span></div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg border border-border overflow-hidden">
+                            <div class="h-32 bg-white border-b border-border flex items-end p-4">
+                                <span class="text-foreground font-semibold">Pure White</span>
+                            </div>
+                            <div class="p-4 bg-card text-sm space-y-1">
+                                <div class="flex justify-between"><span class="text-muted-foreground">HEX</span> <span class="font-mono font-medium">#FFFFFF</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">RGB</span> <span class="font-mono font-medium">255, 255, 255</span></div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg border border-border overflow-hidden">
+                            <div class="h-32 bg-muted flex items-end p-4">
+                                <span class="text-muted-foreground font-semibold">Muted Gray</span>
+                            </div>
+                            <div class="p-4 bg-card text-sm space-y-1">
+                                <div class="flex justify-between"><span class="text-muted-foreground">HEX</span> <span class="font-mono font-medium">#F4F4F5</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">RGB</span> <span class="font-mono font-medium">244, 244, 245</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="typography" class="scroll-mt-20 mb-16 pt-10 border-t border-border">
+                    <p class="text-muted-foreground uppercase tracking-widest text-xs font-semibold mb-1">Typography</p>
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Primary Typeface</h2>
+                    
+                    <p class="text-lg text-muted-foreground mb-6 max-w-3xl">
+                        <strong>Rubik</strong> est la police de caractères principale de la marque RU$H. C'est la police qui doit être utilisée sur tous les supports marketing. Son design légèrement arrondi adoucit l'agressivité de la performance commerciale tout en restant extrêmement lisible sur le web.
+                    </p>
+
+                    <div class="grid lg:grid-cols-[1fr_300px] gap-10 mb-10">
+                        <div>
+                            <div class="text-[5rem] leading-none font-sans font-bold text-primary mb-4">Rubik</div>
+                            <div class="text-2xl font-sans text-foreground mb-6">
+                                Le <span class="font-bold">rapide</span> renard brun <span class="italic">saute</span> par-dessus le chien paresseux.
+                            </div>
+                            <div class="text-lg tracking-widest text-muted-foreground font-sans">
+                                AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz<br>
+                                0123456789 !@#$%&*()
+                            </div>
+                        </div>
+                        <div class="border-l border-border pl-6 space-y-3 font-sans">
+                            <div class="text-lg font-light">Rubik Light</div>
+                            <div class="text-lg font-normal">Rubik Regular</div>
+                            <div class="text-lg font-medium">Rubik Medium</div>
+                            <div class="text-lg font-semibold">Rubik Semibold</div>
+                            <div class="text-lg font-bold">Rubik Bold</div>
+                            <div class="text-lg font-black italic text-rush">Rubik Black Italic (Logo)</div>
+                        </div>
+                    </div>
+
+                    <div class="border border-rush/50 bg-rush/5 rounded-lg p-6 flex gap-4 items-start mb-16">
+                        <div class="bg-white rounded-full p-1 border border-rush/20 shadow-sm mt-1">
+                            <i data-lucide="check-circle-2" class="text-rush w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-rush mb-1">Quick Tip: Google Fonts</h4>
+                            <p class="text-sm text-muted-foreground">Contrairement aux polices propriétaires, <strong>Rubik</strong> est disponible gratuitement via la suite Google Fonts. Elle peut être intégrée nativement dans Figma, Canva, et le code source de nos sites web sans licence spécifique.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Primary Typeface Fallback</h2>
+                    <p class="text-muted-foreground mb-6 max-w-3xl">
+                        Dans les environnements où Rubik n'est pas supportée (systèmes d'exploitation obsolètes, certains clients email), la police de substitution (fallback) autorisée est <strong>Roboto</strong>.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div class="border-r border-border pr-10">
+                            <div class="text-sm text-muted-foreground uppercase font-semibold tracking-wider mb-4">Google Font Fallback</div>
+                            <div class="text-6xl font-fallback text-primary mb-6">Roboto</div>
+                            <div class="text-xl font-fallback text-foreground">
+                                Le <span class="font-bold">rapide</span> renard brun <span class="italic">saute</span> par-dessus le chien paresseux.
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="text-xs text-rush font-semibold uppercase mb-1">Comparaison (Rubik vs Roboto)</div>
+                                <div class="font-sans font-bold text-xl">Accélérer la croissance.</div>
+                                <div class="font-fallback font-bold text-xl mt-1 text-muted-foreground">Accélérer la croissance.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="mockups" class="scroll-mt-20 mb-16 pt-10 border-t border-border">
+                    <p class="text-muted-foreground uppercase tracking-widest text-xs font-semibold mb-1">Visual Mockups</p>
+                    <h2 class="font-heading scroll-m-20 text-3xl font-bold tracking-tight mb-6">Brand Applications</h2>
+                    <p class="text-lg text-muted-foreground mb-10 max-w-3xl">Exemples d'intégration du logo sur différents supports. L'objectif est de certifier la présence de la marque sans empiéter sur l'identité propre du restaurateur.</p>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        
+                        <div class="shadcn-card overflow-hidden flex flex-col">
+                            <div class="relative w-full h-64 bg-muted border-b border-border">
+                                <img src="https://placehold.co/800x600/f8fafc/a1a1aa?text=Image+Packaging" alt="Mockup Packaging" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 bg-secondary/10 flex-1">
+                                <h4 class="font-bold mb-2">Retail & Packaging</h4>
+                                <p class="text-sm text-muted-foreground">Sur les sacs et supports physiques de livraison, le logo RU$H s'applique pour générer de la réassurance client.</p>
+                            </div>
+                        </div>
+
+                        <div class="shadcn-card overflow-hidden flex flex-col">
+                            <div class="relative w-full h-64 bg-muted border-b border-border">
+                                <img src="https://placehold.co/800x600/f8fafc/a1a1aa?text=Image+Borne+Kiosk" alt="Mockup Borne Kiosk" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 bg-secondary/10 flex-1">
+                                <h4 class="font-bold mb-2">Hardware Branding (La Borne)</h4>
+                                <p class="text-sm text-muted-foreground">Placé subtilement au bas de la borne sous la mention "Powered By", il certifie la robustesse du matériel au sein du restaurant.</p>
+                            </div>
+                        </div>
+
+                        <div class="shadcn-card overflow-hidden flex flex-col">
+                            <div class="relative w-full h-64 bg-muted border-b border-border">
+                                <img src="https://placehold.co/800x600/f8fafc/a1a1aa?text=Image+Dashboard+UI" alt="Mockup Backoffice" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 bg-secondary/10 flex-1">
+                                <h4 class="font-bold mb-2">Control Center (Backoffice)</h4>
+                                <p class="text-sm text-muted-foreground">Dans l'interface de gestion logicielle, RU$H agit comme la marque maîtresse permettant au restaurateur de piloter son business.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <footer class="mt-20 border-t border-border py-8 flex flex-col items-center">
+                    <div class="rush-logo text-3xl text-muted-foreground mb-4 opacity-50">ru<span class="text-muted-foreground">$</span>h</div>
+                    <p class="text-center text-sm text-muted-foreground">
+                        Propulsé par <span class="font-medium">BILL-App</span>. Document à usage interne et partenaires B2B.
+                    </p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
